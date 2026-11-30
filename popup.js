@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
   chkRemoverDuplicados.addEventListener("change",atualizarTexto);
   chkMascara.addEventListener("change",atualizarTexto);
   document.getElementById("btn-copiar").addEventListener("click",()=>copiarDados("btn-copiar",valoresPorLinha().join("\n")));
-  document.getElementById("btn-copiar-linha").addEventListener("click",()=>copiarDados("btn-copiar-linha",valoresPorLinha().join(", ")));
+  document.getElementById("btn-copiar-linha").addEventListener("click",()=>copiarDados("btn-copiar-linha",valoresPorLinha().join(",")));
   document.getElementById("btn-copiar-virgula").addEventListener("click",()=>copiarDados("btn-copiar-virgula",valoresPorLinha().map(v=>`${v},`).join("\n")));
   document.getElementById("btn-copiar-sql-lista").addEventListener("click",()=>{
     copiarDados("btn-copiar-sql-lista",valoresPorLinha().map(v=>`'${v.replace(/'/g,"''")}'`).join(", "));
