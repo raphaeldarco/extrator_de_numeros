@@ -45,12 +45,21 @@ class FakeElement {
 function createPopup() {
   const elements = new Map();
   const getElementById = id => {
-    if (!elements.has(id)) elements.set(id, new FakeElement(id));
+    if (!elements.has(id)) {
+      const element = new FakeElement(id);
+      if (['remover-duplicados', 'validar-dv', 'com-mascara'].includes(id)) {
+        element.checked = true;
+      }
+      elements.set(id, element);
+    }
     return elements.get(id);
   };
-  const radio = new FakeElement('tipo-auto');
-  radio.value = 'AUTO';
-  const radios = [radio];
+  const radios = ['AUTO', 'CNJ', 'CPF', 'CNPJ', '9_10_digitos'].map(value => {
+    const element = new FakeElement(`tipo-${value}`);
+    element.value = value;
+    element.checked = value === 'CNJ';
+    return element;
+  });
   let onReady;
   const copied = [];
 
@@ -60,7 +69,7 @@ function createPopup() {
     },
     getElementById,
     querySelector(selector) {
-      if (selector === "input[name='tipo']:checked") return radios.find(item => item.checked) || radio;
+      if (selector === "input[name='tipo']:checked") return radios.find(item => item.checked) || radios[1];
       return null;
     },
     querySelectorAll(selector) {
@@ -90,9 +99,8 @@ function createPopup() {
     input.dispatch('input');
   };
   const setType = value => {
-    radio.value = value;
-    radio.checked = true;
-    radio.dispatch('change');
+    for (const item of radios) item.checked = item.value === value;
+    radios.find(item => item.value === value)?.dispatch('change');
   };
 
   return { getElementById, input, output, setInput, setType, copied };
