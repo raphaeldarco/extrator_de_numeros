@@ -1,0 +1,12 @@
+{
+  "name": "extrator-de-numeros-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Testes automatizados da lógica de extração do Extrator de Números",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
