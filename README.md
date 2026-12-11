@@ -68,7 +68,7 @@ npm test
 
 O GitHub Actions executa essa suíte em pushes para a branch principal e branches de qualidade, além de pull requests direcionados à branch principal.
 
-A suíte automatiza cenários de extração, validação, formatação, duplicidades, ordenação e cópia. Ela não substitui testes manuais no Chrome para captura real de tela, permissões de microfone, OAuth, upload e abertura do link em janela anônima. O compartilhamento público deve ser confirmado com uma conta/janela que não esteja autenticada na conta proprietária do arquivo.
+A suíte automatiza cenários de extração, validação, formatação, duplicidades, ordenação e cópia. Também simula as respostas da API do Google Drive para verificar o pedido de permissão “qualquer pessoa com o link” e o aviso apresentado quando o compartilhamento público é bloqueado. Esses testes simulados não substituem testes manuais no Chrome para captura real de tela, permissões de microfone, OAuth com uma conta real, upload real e abertura do link em janela anônima. O compartilhamento público deve ser confirmado com uma conta/janela que não esteja autenticada na conta proprietária do arquivo.
 
 ## Compatibilidade
 
